@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>vorTechS DAILY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="equation-background" id="eq-bg"></div>
+
+    <div class="dashboard-container">
+        <div class="top-bar">
+            <button class="badge badge-bell" id="mute-btn" onclick="toggleMute()">🔔 MUTE</button>
+            <button class="badge badge-beat pulsing" id="beat-btn" onclick="triggerBeatReport()">💓 BEAT</button>
+            <button class="badge badge-improve" onclick="openImproveModal()">⚡ IMPROVE</button>
+            <button class="badge badge-halo" onclick="openHaloModal()">⭕ HALO</button>
+            <button class="badge badge-zen" onclick="toggleZen()">🌿 ZEN</button>
+            <button class="badge badge-zzz" onclick="openZzzModal()">💤 zZz</button>
+            <button class="badge badge-theme" onclick="toggleTheme()">🟡 THEME</button>
+            <button class="badge badge-mic muted" id="mic-btn" onclick="toggleMic()">🎙️ MIC</button>
+            <button class="badge badge-gps" onclick="syncGpsTime()">🛰️ GPS SYNC</button>
+        </div>
+
+        <div class="header-title-block">
+            <div>
+                <h1>⚙️ vorTechS DAILY 🧩</h1>
+                <p>⚡ EXECUTIVE DAILY TRACKER (11.5 HR NET HORIZON)</p>
+            </div>
+            <div style="font-size: 1.5em;">🛸</div>
+        </div>
+
+        <div class="telemetry-grid">
+            <div class="telemetry-item"><span class="telemetry-label">📅 DATE:</span><input type="text" class="telemetry-input" id="tel-date" value="November 19, 2026"></div>
+            <div class="telemetry-item"><span class="telemetry-label">🕒 TIME (EST):</span><input type="text" class="telemetry-input" id="tel-time" readonly style="color:var(--baby-blue);"></div>
+            <div class="telemetry-item"><span class="telemetry-label">📍 LOCATION:</span><input type="text" class="telemetry-input" id="tel-location" value="Edwardsburgh/Cardinal, ON"></div>
+            <div class="telemetry-item"><span class="telemetry-label">👤 SIR NAME:</span><input type="text" class="telemetry-input" id="tel-sirname" value="Nathan C. Smail"></div>
+            <div class="telemetry-item"><span class="telemetry-label">💻 SCREEN NAME:</span><input type="text" class="telemetry-input" id="tel-screenname" value="C0DA/c0da cC"></div>
+            <div class="telemetry-item"><span class="telemetry-label">📱 MOBILE:</span><input type="text" class="telemetry-input" id="tel-mobile" value="6132031330"></div>
+            <div class="telemetry-item"><span class="telemetry-label">✉️ EMAIL:</span><input type="text" class="telemetry-input" id="tel-email" value="smailcoda@gmail.com"></div>
+            <div class="telemetry-item"><span class="telemetry-label">🚨 EMERGENCY:</span><input type="text" class="telemetry-input" id="tel-emergency" value="Waddy Smail - 613.803.1940"></div>
+            <div class="hardware-row">
+                <span class="telemetry-label">💻 HARDWARE:</span>
+                <input type="text" class="telemetry-input" id="tel-hw1" value="MACBOOK M3" style="width:250px;">
+                <input type="text" class="telemetry-input" id="tel-hw2" value="PIXEL 7" style="width:250px;">
+            </div>
+        </div>
+
+        <div class="telemetry-action-bar">
+            <button class="tel-btn" style="background:var(--baby-blue);color:#14070a;" onclick="commitTelemetry()">💾 Commit Telemetry</button>
+            <button class="tel-btn" style="background:var(--dark-red);color:var(--silver);" onclick="nukeTelemetry()">💣 Nuke Telemetry</button>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card"><div>📈 PROGRESS (11.5H)</div><div class="metric-value" id="progress-display">14.7%</div></div>
+            <div class="metric-card"><div>🎯 FOCUS PACE</div><div class="metric-value" id="focus-display">18.4%</div></div>
+            <div class="metric-card">
+                <div>⏳ OVERRUN / REMAIN</div>
+                <div class="metric-value" id="rollover-display">-350m 08s</div>
+                <div id="overrun-display" style="display:none; margin-top:8px;">
+                    <span id="overrun-counter" style="color:var(--soft-orange);font-weight:900;font-family:monospace;">+00:00</span>
+                    <button class="sw-ctrl-btn" style="background:var(--dark-red);color:var(--silver);margin-left:6px;" onclick="stopRolloverOverrun()">⏹ Stop Overrun</button>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div>⏱️ STOPWATCH</div>
+                <div class="metric-value" id="stopwatch-display">100:32</div>
+                <div class="stopwatch-controls">
+                    <button class="sw-ctrl-btn" onclick="startStopwatch()">▶ Play</button>
+                    <button class="sw-ctrl-btn" onclick="stopStopwatch()">⏸ Stop</button>
+                    <button class="sw-ctrl-btn" onclick="resetStopwatch()">⏹ Reset</button>
+                </div>
+                <button onclick="extendStopwatch()" style="margin-top:8px;background:var(--soft-orange);border:1px solid var(--silver);padding:6px;font-weight:900;border-radius:6px;cursor:pointer;color:#14070a;font-size:.8em;width:100%;pointer-events:auto;">➕ EXTEND</button>
+            </div>
+        </div>
+
+        <div class="break-panel">
+            <span style="color:var(--soft-orange);font-weight:900;font-size:.85em;">☕ BREAKS:</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="break-btn" onclick="addBreak(7)">7M</button>
+                <button class="break-btn" onclick="addBreak(14)">14M</button>
+                <button class="break-btn" onclick="addBreak(21)">21M</button>
+                <button class="break-btn custom" onclick="addCustomBreak()">+CUSTOM</button>
+            </div>
+        </div>
+
+        <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+            <input type="text" id="log-input" placeholder="📝 New daily log entry... [Hit Enter to commit]" style="flex-grow:1;padding:14px;background:var(--panel-bg);border:2px solid var(--dark-red);color:var(--text-main);font-size:1.05em;border-radius:8px;font-weight:700;">
+            <button class="tel-btn" style="background:var(--dark-red);color:var(--silver);padding:14px 20px;" onclick="nukeAllLogs()">💣 Nuke All</button>
+        </div>
+
+        <div id="log-feed" class="log-feed-container"></div>
+
+        <!-- Bottom Bar Tabs -->
+        <div class="bottom-bar">
+            <button class="badge tab-scratchpad" onclick="openScratchpadPage()">📝 Scratchpad</button>
+            <button class="badge tab-calc" onclick="openCalculatorPage()">🧮 Calculator</button>
+            <button class="badge tab-media" onclick="openMediaHubPage()">🎬 Media Hub</button>
+            <button class="badge tab-calendar" onclick="openCalendarPage()">📅 Calendar</button>
+            <button class="badge tab-games" onclick="openGamesPage()">🎮 Games</button>
+            <button class="badge tab-nextsession" onclick="openNextSessionPage()">🍏 Chalkboard</button>
+        </div>
+    </div>
+
+    <!-- Scratchpad Workspace Page -->
+    <div id="scratchpad-page" class="workspace-page">
+        <div class="queue-header">
+            <h2>📝 Scratchpad</h2>
+            <div id="scratchpad-autosave-status" style="font-size:.9em;color:var(--baby-blue);font-weight:800;">💾 Active</div>
+        </div>
+        <textarea id="scratchpad-textarea" placeholder="Type notes or drag & drop files here..."></textarea>
+        <input type="file" id="json-file-input" accept=".json" style="display:none;" onchange="importJson(event)">
+        <div class="queue-footer">
+            <div class="queue-tools">
+                <button class="queue-btn" style="background:#1e3a5f;color:var(--baby-blue);" onclick="toggleHotMic()" id="scratchpad-mic-btn">🎙️ <span id="mic-status">MIC (OFF)</span></button>
+                <button class="queue-btn" style="background:#5c2414;color:var(--soft-orange);" onclick="scratchpadAppendToLogs()">📑 Append to Logs</button>
+                <button class="queue-btn" style="background:var(--soft-orange);color:#14070a;" onclick="scratchpadCommit()">💾 Commit (Save to Desktop)</button>
+                <button class="queue-btn" style="background:#1b3b4b;color:var(--baby-blue);" onclick="scratchpadStamp()">📍 Stamp</button>
+                <button class="queue-btn" style="background:#263238;color:var(--silver);" onclick="scratchpadCopy()">📋 Copy</button>
+                <button class="queue-btn" style="background:#1d3557;color:var(--baby-blue);" onclick="document.getElementById('json-file-input').click()">📥 Import JSON</button>
+                <button class="queue-btn" style="background:#274060;color:var(--silver);" onclick="exportJson()">📤 Export JSON</button>
+            </div>
+            <div>
+                <button class="queue-btn" style="background:var(--dark-red);color:var(--silver);" onclick="scratchpadNuke()">💣 Nuke</button>
+                <button class="queue-btn" style="background:#2b1117;color:var(--silver);margin-left:10px;border-color:var(--silver);" onclick="closeAllWorkspaces()">✖ Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculator Workspace Page -->
+    <div id="calculator-page" class="workspace-page">
+        <div class="queue-header">
+            <h2>🧮 Calculator [ESC to Close]</h2>
+            <button class="queue-btn" style="background:#2b1117;color:var(--silver);border-color:var(--silver);" onclick="closeAllWorkspaces()">✖ Close</button>
+        </div>
+        <div style="display:flex;justify-content:center;align-items:center;flex-grow:1;">
+            <div class="calc-workspace-container">
+                <div class="calc-screen" id="calc-display">0</div>
+                <div class="calc-grid">
+                    <button class="calc-btn op" onclick="calcClear()">C</button>
+                    <button class="calc-btn op" onclick="calcAppend('/')">÷</button>
+                    <button class="calc-btn op" onclick="calcAppend('*')">×</button>
+                    <button class="calc-btn op" onclick="calcAppend('-')">-</button>
+                    <button class="calc-btn" onclick="calcAppend('7')">7</button>
+                    <button class="calc-btn" onclick="calcAppend('8')">8</button>
+                    <button class="calc-btn" onclick="calcAppend('9')">9</button>
+                    <button class="calc-btn op" onclick="calcAppend('+')">+</button>
+                    <button class="calc-btn" onclick="calcAppend('4')">4</button>
+                    <button class="calc-btn" onclick="calcAppend('5')">5</button>
+                    <button class="calc-btn" onclick="calcAppend('6')">6</button>
+                    <button class="calc-btn eq" onclick="calcEvaluate()">=</button>
+                    <button class="calc-btn" onclick="calcAppend('1')">1</button>
+                    <button class="calc-btn" onclick="calcAppend('2')">2</button>
+                    <button class="calc-btn" onclick="calcAppend('3')">3</button>
+                    <button class="calc-btn" onclick="calcAppend('0')" style="grid-column: span 2;">0</button>
+                    <button class="calc-btn" onclick="calcAppend('.')">.</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Media Hub Workspace Page -->
+    <div id="mediahub-page" class="workspace-page">
+        <div class="queue-header">
+            <h2>Media Hub</h2>
+            <button class="queue-btn" style="background:#2b1117;color:var(--silver);border-color:var(--silver);" onclick="closeAllWorkspaces()">✖ Close</button>
+        </div>
+        <div class="media-hub-grid">
+            <div style="display:flex;flex-direction:column;gap:20px;">
+                <div class="media-panel">
+                    <h3>🎥 Video Player & Drop Zone</h3>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="video-url-input" class="spotify-input" placeholder="Paste direct video URL (.mp4 / webm)...">
+                        <button class="tel-btn" style="background:var(--baby-blue);color:#14070a;" onclick="loadVideoUrl()">Load</button>
+                    </div>
+                    <div class="video-container" id="video-drop-zone">
+                        <video id="media-video" controls poster="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800">
+                            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" type="video/mp4">
+                            Your browser does not support video playback.
+                        </video>
+                    </div>
+                    <div style="display:flex;gap:10px;justify-content:center;">
+                        <button class="tel-btn" style="background:var(--soft-orange);color:#14070a;" onclick="document.getElementById('media-video').play()">▶ Play</button>
+                        <button class="tel-btn" style="background:#1e3a5f;color:var(--baby-blue);" onclick="document.getElementById('media-video').pause()">⏸ Pause</button>
+                        <button class="tel-btn" style="background:#2b1117;color:var(--silver);" onclick="document.getElementById('media-video').currentTime=0">⏹ Restart</button>
+                    </div>
+                </div>
+
+                <div class="media-panel">
+                    <h3>🎧 Spotify Integration</h3>
+                    <div class="spotify-link-box">
+                        <label style="font-size:0.85em;color:var(--soft-orange);font-weight:800;">Spotify Username / Profile ID:</label>
+                        <input type="text" id="spotify-username-input" class="spotify-input" value="BiggieSmails" oninput="updateSpotifyLink()">
+                        <a id="spotify-direct-link" class="spotify-btn" href="https://open.spotify.com/user/BiggieSmails" target="_blank">🟢 Open Spotify Profile</a>
+                    </div>
+                </div>
+
+                <div class="media-panel">
+                    <h3>🔊 Ambient Focus Soundboard</h3>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                        <button class="tel-btn" style="background:#1d3557;color:var(--baby-blue);" onclick="playAmbientTone('drone')">🌌 Space Drone</button>
+                        <button class="tel-btn" style="background:#274060;color:var(--silver);" onclick="playAmbientTone('alpha')">🔮 Alpha Binaural</button>
+                        <button class="tel-btn" style="background:#2c3545;color:var(--silver);" onclick="playAmbientTone('rain')">🌧️ Rain</button>
+                        <button class="tel-btn" style="background:#1b3b4b;color:var(--baby-blue);" onclick="playAmbientTone('brook')">🌊 Bubbling Brook</button>
+                        <button class="tel-btn" style="background:var(--dark-red);color:var(--silver);" onclick="stopAmbientTone()">⏹ Stop Audio</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="media-panel">
+                <h3>🖼️ Slideshow & Drop Zone (50+ Images • Auto-Cycles 3s)</h3>
+                <div class="slideshow-container" id="slideshow-drop-zone">
+                    <img id="slideshow-img" src="" alt="Slideshow Image">
+                </div>
+                <div class="slideshow-controls">
+                    <button class="tel-btn" style="background:#2b1117;color:var(--silver);" onclick="prevSlide()">◀ Prev</button>
+                    <span id="slideshow-counter" style="font-weight:900;color:var(--soft-orange);font-size:0.9em;">Image 1 / 50</span>
+                    <button class="tel-btn" style="background:#2b1117;color:var(--silver);" onclick="nextSlide()">Next ▶</button>
+                </div>
+                <div style="display:flex;gap:10px;justify-content:center;margin-top:5px;flex-wrap:wrap;">
+                    <button class="tel-btn" style="background:var(--baby-blue);color:#14070a;" onclick="toggleSlideshowPlay()" id="slideshow-toggle-btn">⏸ Pause Slideshow</button>
+                    <button class="tel-btn" style="background:var(--soft-orange);color:#14070a;" onclick="addCustomSlideUrl()">➕ Add Image URL</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar Workspace Page -->
+    <div id="calendar-page" class="workspace-page">
+        <div class="queue-header">
+            <h2>📅 Calendar & Reminders</h2>
+            <button class="queue-btn" style="background:#2b1117;color:var(--silver);border-color:var(--silver);" onclick="closeAllWorkspaces()">✖ Close</button>
+        </div>
+        <div style="display:flex; gap:20px; flex-grow:1; overflow:hidden;">
+            <div style="flex: 2; display:flex; flex-direction:column; background:var(--panel-bg); border:2px solid var(--dark-red); padding:20px; border-radius:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <button class="tel-btn" style="background:#2b1117;color:var(--silver);" onclick="changeMonth(-1)">◀ Prev Month</button>
+                    <h3 id="calendar-month-title" style="margin:0; color:var(--silver); font-size:1.4em; font-weight:900;">Month Year</h3>
+                    <button class="tel-btn" style="background:#2b1117;color:var(--silver);" onclick="changeMonth(1)">Next Month ▶</button>
+                </div>
+                <div class="calendar-grid-header">
+                    <div class="calendar-day-header">SUN</div>
+                    <div class="calendar-day-header">MON</div>
+                    <div class="calendar-day-header">TUE</div>
+                    <div class="calendar-day-header">WED</div>
+                    <div class="calendar-day-header">THU</div>
+                    <div class="calendar-day-header">FRI</div>
+                    <div class="calendar-day-header">SAT</div>
+                </div>
+                <div id="calendar-days-container" class="calendar-days-grid" style="overflow-y:auto;"></div>
+            </div>
+            <div style="flex: 1; display:flex; flex-direction:column; background:var(--panel-bg); border:2px solid var(--dark-red); padding:20px; border-radius:10px; gap:12px;">
+                <h3 id="selected-date-title" style="margin:0; color:var(--silver); font-size:1.2em; font-weight:900; border-bottom:1px dashed var(--dark-red); padding-bottom:8px;">Select a Date</h3>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <label style="font-size:0.85em; color:var(--soft-orange); font-weight:800;">Note / Reminder Title:</label>
+                    <input type="text" id="cal-note-input" class="spotify-input" placeholder="Enter task or event...">
+                    <label style="font-size:0.85em; color:var(--soft-orange); font-weight:800;">Reminder Time:</label>
+                    <input type="time" id="cal-time-input" class="spotify-input">
+                    <button class="tel-btn" style="background:var(--baby-blue); color:#14070a; font-weight:900; margin-top:5px;" onclick="addCalendarEvent()">➕ Add Note & Reminder</button>
+                </div>
+                <div style="font-size:0.85em; color:var(--soft-orange); font-weight:800; margin-top:5px;">Events & Notes for Date:</div>
+                <div id="calendar-events-list" style="flex-grow:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px; background:#120508; padding:12px; border-radius:6px; border:1px solid var(--dark-red);"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Games Workspace Page -->
+    <div id="games-page" class="workspace-page">
+        <div class="queue-header">
+            <h2>🎮 Games Hub</h2>
+            <button class="queue-btn" style="background:#2b1117;color:var(--silver);border-color:var(--silver);" onclick="closeAllWorkspaces()">✖ Close</button>
+        </div>
+        <div class="games-grid">
+            <!-- SIMON -->
+            <div class="game-card">
+                <h3>SIMON</h3>
+                <p style="font-size:0.85em;color:var(--silver);margin:0;">Repeat the sequence of colors!</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+                    <button id="simon-btn-0" style="background:#7f1d1d;height:60px;border-radius:6px;border:2px solid var(--silver);cursor:pointer;" onclick="simonClick(0)"></button>
+                    <button id="simon-btn-1" style="background:#1e3a8a;height:60px;border-radius:6px;border:2px solid var(--silver);cursor:pointer;" onclick="simonClick(1)"></button>
+                    <button id="simon-btn-2" style="background:#14532d;height:60px;border-radius:6px;border:2px solid var(--silver);cursor:pointer;" onclick="simonClick(2)"></button>
+                    <button id="simon-btn-3" style="background:#78350f;height:60px;border-radius:6px;border:2px solid var(--silver);cursor:pointer;" onclick="simonClick(3)"></button>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+                    <span id="simon-status" style="font-weight:800;color:var(--baby-blue);font-size:0.9em;">Score: 0</span>
+                    <button class="tel-btn" style="background:var(--soft-orange);color:#14070a;" onclick="startSimon()">Start SIMON</button>
+                </div>
+            </div>
+
+            <!-- Query Corner -->
+            <div class="game-card">
+                <h3>Query Corner</h3>
+                <p style="font-size:0.85em;color:var(--silver);margin:0;">Ask a yes/no question and seek guidance (Hit Enter).</p>
+                <input type="text" id="q8-input" class="spotify-input" placeholder="Ask your question here..." style="margin-top:10px;" onkeydown="if(event.key==='Enter')shake8Ball()">
+                <div id="q8-output" style="background:#120508;border:1px solid var(--dark-red);padding:12px;border-radius:6px;text-align:center;font-weight:900;color:var(--baby-blue);min-height:30px;display:flex;align-items:center;justify-content:center;">...</div>
+                <button class="tel-btn" style="background:#1d3557;color:var(--baby-blue);width:100%;" onclick="shake8Ball()">Shake 8-Ball</button>
+            </div>
+
+            <!-- Clicker Game (5 Seconds) -->
+            <div class="game-card">
+                <h3>⚡ 5-Second Clicker Challenge</h3>
+                <p style="font-size:0.85em;color:var(--silver);margin:0;">How many times can you click in 5 seconds?</p>
+                <div style="text-align:center;font-size:2em;font-weight:900;color:var(--soft-orange);" id="clicker-count">0</div>
+                <div style="text-align:center;font-size:0.9em;font-weight:800;color:var(--baby-blue);" id="clicker-timer">Time: 5.0s</div>
+                <button class="tel-btn" style="background:var(--baby-blue);color:#14070a;" id="clicker-btn" onclick="registerClick()">Start Click Test</button>
+            </div>
+
+            <!-- Number Guess (1-10) -->
+            <div class="game-card">
+                <h3>🎯 Number Guessing (1-10)</h3>
+                <p style="font-size:0.85em;color:var(--silver);margin:0;">Guess secret number (Hit Enter or Submit).</p>
+                <input type="number" id="guess-input" min="1" max="10" class="spotify-input" placeholder="Enter number 1-10..." style="margin-top:10px;" onkeydown="if(event.key==='Enter')checkGuess()">
+                <div id="guess-output" style="font-weight:800;color:var(--soft-orange);font-size:0.9em;min-height:20px;"></div>
+                <button class="tel-btn" style="background:#5c2414;color:var(--soft-orange);" onclick="checkGuess()">Submit Guess</button>
+            </div>
+
+            <!-- Remember This Number (8+ Digits) -->
+            <div class="game-card" style="grid-column: span 1;">
+                <h3>🧠 Remember This Number (8+ Digits)</h3>
+                <p style="font-size:0.85em;color:var(--silver);margin:0;">Test your working memory with an 8+ digit sequence.</p>
+                <div id="memory-display" style="background:#120508;border:1px solid var(--dark-red);padding:15px;border-radius:6px;text-align:center;font-size:1.5em;font-weight:900;color:var(--baby-blue);letter-spacing:4px;">--------</div>
+                <input type="text" id="memory-input" class="spotify-input" placeholder="Type the digits you saw..." style="display:none;margin-top:10px;" onkeydown="if(event.key==='Enter')verifyMemory()">
+                <div style="display:flex;gap:10px;margin-top:10px;">
+                    <button class="tel-btn" style="background:#1b3b4b;color:var(--baby-blue);flex:1;" onclick="startMemoryGame()">Generate Number</button>
+                    <button class="tel-btn" style="background:var(--baby-blue);color:#14070a;flex:1;display:none;" id="memory-submit-btn" onclick="verifyMemory()">Verify</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chalkboard Workspace Page -->
+    <div id="nextsession-page" class="workspace-page">
+        <div class="queue-header">
+            <h2>Chalkboard</h2>
+            <button class="queue-btn" style="background:#2b1117;color:var(--silver);border-color:var(--silver);" onclick="closeAllWorkspaces()">✖ Close</button>
+        </div>
+        <div class="chalkboard-container">
+            <textarea id="chalkboard-textarea" class="chalkboard-textarea" placeholder="Write down what you want to accomplish in the next session..."></textarea>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;border-top:2px dashed var(--silver);padding-top:15px;">
+                <button class="queue-btn" style="background:var(--dark-red);color:var(--silver);" onclick="chalkboardEraser()">🧽 Eraser</button>
+                <button class="queue-btn" style="background:#5c2414;color:var(--soft-orange);" onclick="chalkboardAppendToLogs()">📑 Append to Daily Logs</button>
+                <button class="queue-btn" style="background:#1e3a5f;color:var(--baby-blue);" onclick="chalkboardAppendToScratchpad()">📝 Append to Scratchpad</button>
+                <button class="queue-btn" style="background:var(--baby-blue);color:#14070a;" onclick="chalkboardSave()">💾 Save Objectives</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals & Overlays -->
+    <div id="beat-modal" class="modal">
+        <h3>💓 BEAT PARITY AUDIT</h3>
+        <div id="beat-report-content" style="background:#120508;padding:15px;border-radius:8px;font-family:monospace;white-space:pre-wrap;color:var(--soft-orange);border:1px solid var(--dark-red);"></div>
+        <div style="text-align:right;margin-top:20px;"><button onclick="closeAllModals()" style="background:#1d3557;color:var(--baby-blue);border:1px solid var(--silver);padding:10px 20px;font-weight:900;border-radius:8px;cursor:pointer;pointer-events:auto;">Dismiss</button></div>
+    </div>
+
+    <div id="zen-sanctuary" onclick="toggleZen()">🌿 ZEN SANCTUARY 🌿</div>
+
+    <div id="improve-modal" class="modal">
+        <h3>⚡ IMPROVE AUDIT PROTOCOL</h3>
+        <div id="improve-questions-container"></div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+            <button onclick="improveAppendToScratchpad()" style="background:#1e3a5f;color:var(--baby-blue);border:1px solid var(--silver);padding:10px 20px;font-weight:900;border-radius:8px;cursor:pointer;pointer-events:auto;">Append to Scratchpad</button>
+            <button onclick="submitImprove()" style="background:var(--soft-orange);color:#14070a;border:1px solid var(--silver);padding:10px 20px;font-weight:900;border-radius:8px;cursor:pointer;pointer-events:auto;">Commit</button>
+        </div>
+    </div>
+
+    <div id="halo-modal" class="modal">
+        <h3>⭕ HALO CHECKPOINT</h3>
+        <p style="color:var(--soft-orange);font-weight:800;">💡 Big Idea:</p><textarea id="halo-idea"></textarea>
+        <p style="color:var(--soft-orange);font-weight:800;">⚠️ Bottleneck:</p><textarea id="halo-bottleneck"></textarea>
+        <p style="color:var(--soft-orange);font-weight:800;">🛠️ Solution:</p><textarea id="halo-solution"></textarea>
+        <p style="color:var(--soft-orange);font-weight:800;">✨ Validated?</p>
+        <select id="halo-validation-select"><option value="yes">✅ Yes</option><option value="no">❌ No</option></select>
+        <div class="checkbox-group" style="margin-top:15px;">
+            <label class="checkbox-item"><input type="checkbox" id="chk-macauley"> Macauley</label>
+            <label class="checkbox-item"><input type="checkbox" id="chk-pixie"> Pixie</label>
+            <label class="checkbox-item"><input type="checkbox" id="chk-usb"> USB</label>
+            <label class="checkbox-item"><input type="checkbox" id="chk-sd"> SD</label>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:15px;">
+            <button onclick="haloAppendToScratchpad()" style="background:#1e3a5f;color:var(--baby-blue);border:1px solid var(--silver);padding:10px 20px;font-weight:900;border-radius:8px;cursor:pointer;pointer-events:auto;">Append to Scratchpad</button>
+            <button onclick="submitHalo()" style="background:var(--baby-blue);color:#14070a;border:1px solid var(--silver);padding:10px 20px;font-weight:900;border-radius:8px;cursor:pointer;pointer-events:auto;">Secure</button>
+        </div>
+    </div>
+
+    <div id="zzz-modal" class="modal">
+        <h3>💤 FATIGUE AUDIT</h3>
+        <div id="questions-container"></div>
+        <div style="text-align:right;margin-top:20px;"><button onclick="submitZzz()" style="background:#1d3557;color:var(--baby-blue);border:1px solid var(--silver);padding:10px 20px;font-weight:900;border-radius:8px;cursor:pointer;pointer-events:auto;">Submit</button></div>
+    </div>
+
+    <div id="system-lockdown">
+        <h1>LOCKDOWN</h1>
+        <p style="font-size:1.8em;font-weight:900;color:var(--silver);margin-bottom:20px;">🚨 RED ALERT LIGHTS ACTIVE 🚨</p>
+        <button onclick="document.getElementById('system-lockdown').classList.remove('active')" style="padding:14px 28px;font-weight:900;background:#14070a;color:var(--silver);border:2px solid var(--silver);border-radius:8px;cursor:pointer;pointer-events:auto;">Unlock System</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
